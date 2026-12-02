@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import {
   Bot,
   Send,
@@ -745,9 +746,9 @@ function AssistantMessage({ message }) {
     }`}
   >
     {message.role === 'assistant' ? (
-      <ReactMarkdown>
-        {message.text}
-      </ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+  {message.text}
+</ReactMarkdown>
     ) : (
       message.text
     )}
