@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const GOOGLE_CLIENT_ID =
-  '543028030896-aq2fv65t4c623s3tsoesebqf8k1mett1.apps.googleusercontent.com'
+  '764666694191-7ncuvck1ci3293bdgtt2rdshfa8uipt4.apps.googleusercontent.com'
 
 function GoogleSignInButton({ onSuccess }) {
   const buttonRef = useRef(null)
