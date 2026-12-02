@@ -7,6 +7,17 @@ TradeSim is an AI-assisted cryptocurrency trading platform that transforms natur
 It combines AI-powered strategy interpretation with a Python-based backtesting engine to make trading strategy analysis more accessible, structured, and understandable.
 
 ---
+## Live Demo
+
+Launch TradeSim
+
+Frontend: https://trade-sim-delta.vercel.app
+
+Backend API: https://tradesim-zzr1.onrender.com
+
+Source Code: https://github.com/ArpitRajChoudhary/TradeSim
+
+Note: The backend runs on Render's free tier and may take a short time to wake up after inactivity.
 
 ## Key Features
 
