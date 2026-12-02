@@ -1127,15 +1127,17 @@ Run the backtest and show the performance metrics, equity curve, drawdown, and t
     },
     {
       label: 'Test AI strategy validation',
-      prompt: `I want to use a MACD crossover strategy on BTCUSDT Spot, 1-hour timeframe.
+      prompt: `Prepare a backtest configuration for a MACD crossover strategy on BTCUSDT Spot, 1-hour timeframe.
 
 Use MACD with the standard parameters (12, 26, 9).
 Initial capital: 10,000 USDT.
 Trade amount: 1,000 USDT.
 
-Interpret this strategy and check whether TradeSim's backend supports and validates it.
+Interpret this strategy and submit it for backend validation.
 
-Do not execute a backtest if the strategy is unsupported. Explain exactly which functionality is unsupported and why the strategy cannot be executed.`,
+If the backend does not support MACD, show the exact validation error and explain why the strategy cannot be executed.
+
+Only proceed to backtest execution after successful backend validation.`,
     },
   ]
 
