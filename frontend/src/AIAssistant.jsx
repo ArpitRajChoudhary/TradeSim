@@ -1106,10 +1106,37 @@ function AIAssistant({ user }) {
     inputRef.current?.focus()
   }
 
-  const suggestions = [
-    'Calculate a BTC position with 1% risk',
-    'Explain how leverage affects margin',
-    'Backtest Bitcoin spot using a 10 and 30 SMA crossover',
+    const suggestions = [
+    {
+      label: 'Run a reliable historical backtest',
+      prompt: `Backtest a BTCUSDT spot trading strategy on the 1-hour timeframe using an SMA crossover.
+
+Fast SMA period: 20
+Slow SMA period: 50
+Initial capital: 10,000 USDT
+Trade amount: 1,000 USDT
+Trading fee: 0.1%
+Slippage: 5 basis points
+
+Use the entire existing historical BTCUSDT Spot 1-hour CSV dataset available in TradeSim.
+
+Do not download data from Binance.
+Do not specify a start date or end date. Leave both fields null.
+
+Run the backtest and show the performance metrics, equity curve, drawdown, and trade history.`,
+    },
+    {
+      label: 'Test AI strategy validation',
+      prompt: `I want to use a MACD crossover strategy on BTCUSDT Spot, 1-hour timeframe.
+
+Use MACD with the standard parameters (12, 26, 9).
+Initial capital: 10,000 USDT.
+Trade amount: 1,000 USDT.
+
+Interpret this strategy and check whether TradeSim's backend supports and validates it.
+
+Do not execute a backtest if the strategy is unsupported. Explain exactly which functionality is unsupported and why the strategy cannot be executed.`,
+    },
   ]
 
   return (
@@ -1224,10 +1251,10 @@ function AIAssistant({ user }) {
               {suggestions.map((suggestion) => (
                 <button
                   type="button"
-                  key={suggestion}
-                  onClick={() => setInput(suggestion)}
+                  key={suggestion.label}
+                  onClick={() => setInput(suggestion.prompt)}
                 >
-                  {suggestion}
+                  {suggestion.label}
                 </button>
               ))}
             </div>
