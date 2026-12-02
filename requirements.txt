@@ -1,0 +1,10 @@
+fastapi==0.163.1
+uvicorn==0.54.0
+google-auth==2.62.2
+google-genai==3.3.0
+itsdangerous==2.2.0
+python-dotenv==1.2.4
+numpy==2.5.4
+matplotlib==3.11.2
+requests==2.34.2
+psycopg[binary]>=3.2,<4

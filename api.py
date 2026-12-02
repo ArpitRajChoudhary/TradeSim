@@ -178,7 +178,7 @@ def google_login(
             value=session_token,
             max_age=auth.SESSION_MAX_AGE,
             httponly=True,
-            secure=False,
+            secure=auth.IS_PRODUCTION,
             samesite="lax",
             path="/",
         )
@@ -218,7 +218,7 @@ def logout(response: Response):
         key=auth.SESSION_COOKIE_NAME,
         path="/",
         httponly=True,
-        secure=False,
+        secure=auth.IS_PRODUCTION,
         samesite="lax",
     )
 

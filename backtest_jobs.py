@@ -35,7 +35,7 @@ def initialize_jobs_database():
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS backtest_jobs (
                     run_id TEXT PRIMARY KEY,
-                    user_id INTEGER NOT NULL,
+                    user_id BIGINT NOT NULL,
                     status TEXT NOT NULL,
                     created_at TEXT NOT NULL,
                     started_at TEXT,
@@ -104,7 +104,7 @@ def save_job(job):
 
     with auth.get_connection() as connection:
         connection.execute("""
-            INSERT OR REPLACE INTO backtest_jobs (
+            INSERT INTO backtest_jobs (
                 run_id,
                 user_id,
                 status,
@@ -119,10 +119,21 @@ def save_job(job):
                 error
             )
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT (run_id) DO UPDATE SET
+                user_id = excluded.user_id,
+                status = excluded.status,
+                created_at = excluded.created_at,
+                started_at = excluded.started_at,
+                completed_at = excluded.completed_at,
+                execution_time_seconds = excluded.execution_time_seconds,
+                candles_processed = excluded.candles_processed,
+                dataset = excluded.dataset,
+                config = excluded.config,
+                results = excluded.results,
+                error = excluded.error
         """, values)
 
         connection.commit()
-
 
 def update_job(run_id, updates):
     allowed_fields = {
