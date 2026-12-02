@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from 'react'
+import ReactMarkdown from 'react-markdown'
 import {
   Bot,
   Send,
@@ -738,8 +739,20 @@ function AssistantMessage({ message }) {
         </div>
 
         {message.text && (
-          <div className="ai-message-text">{message.text}</div>
-        )}
+  <div
+    className={`ai-message-text ${
+      message.role === 'assistant' ? 'ai-markdown' : ''
+    }`}
+  >
+    {message.role === 'assistant' ? (
+      <ReactMarkdown>
+        {message.text}
+      </ReactMarkdown>
+    ) : (
+      message.text
+    )}
+  </div>
+)}
 
         {message.question && (
           <div className="ai-question">
