@@ -7,17 +7,17 @@ TradeSim is an AI-assisted cryptocurrency trading platform that transforms natur
 It combines AI-powered strategy interpretation with a Python-based backtesting engine to make trading strategy analysis more accessible, structured, and understandable.
 
 ---
+
 ## Live Demo
 
-Launch TradeSim
+**Launch TradeSim:** https://trade-sim-delta.vercel.app
 
-Frontend: https://trade-sim-delta.vercel.app
+- **Frontend:** https://trade-sim-delta.vercel.app
+- **Backend API:** https://trade-sim-tnhj-rho.vercel.app
+- **API Health:** https://trade-sim-tnhj-rho.vercel.app/api/health
+- **Source Code:** https://github.com/ArpitRajChoudhary/TradeSim
 
-Backend API: https://tradesim-zzr1.onrender.com
-
-Source Code: https://github.com/ArpitRajChoudhary/TradeSim
-
-Note: The backend runs on Render's free tier and may take a short time to wake up after inactivity.
+---
 
 ## Key Features
 
@@ -32,7 +32,7 @@ Note: The backend runs on Render's free tier and may take a short time to wake u
 - Simulate trading strategies using historical cryptocurrency market data.
 - Evaluate strategy performance over selected historical periods.
 - Process configurable trading conditions and technical indicators.
-- Track asynchronous backtest execution.
+- Execute backtests through the backend API and persist their results.
 
 ### Technical Indicators & Strategy Engine
 - SMA, EMA, RSI, and other implemented indicators.
@@ -50,7 +50,7 @@ Note: The backend runs on Render's free tier and may take a short time to wake u
 - Google Sign-In authentication.
 - Secure backend-managed user sessions.
 - User-specific backtest history.
-- Persistent storage of backtest configurations and results using SQLite.
+- Persistent storage of backtest configurations and results using PostgreSQL in production.
 
 ---
 
@@ -77,6 +77,32 @@ flowchart TD
 
 ---
 
+## System Architecture
+
+TradeSim uses a decoupled frontend and backend architecture.
+
+```mermaid
+flowchart TD
+    A[User] --> B[React + Vite Frontend]
+    B --> C[Vercel Frontend Deployment]
+    C --> D[FastAPI Backend]
+    D --> E[Neon PostgreSQL]
+    D --> F[Google Gemini API]
+    D --> G[Binance Historical Data]
+```
+
+### Deployment
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend API | Vercel Serverless Functions |
+| Production Database | Neon PostgreSQL |
+| AI Integration | Google Gemini API |
+| Market Data | Binance |
+
+---
+
 ## Technology Stack
 
 | Layer | Technologies |
@@ -85,9 +111,10 @@ flowchart TD
 | Backend | Python, FastAPI |
 | AI Integration | Google Gemini API |
 | Authentication | Google Identity Services |
-| Database | SQLite |
+| Database | PostgreSQL (Neon), SQLite (local development) |
 | Market Data | Binance Historical Data |
 | Strategy Engine | Python, Pandas, NumPy |
+| Deployment | Vercel |
 | Build Tool | Vite |
 
 ---
@@ -114,8 +141,9 @@ TradeSim currently includes:
 - Backend strategy validation and historical backtesting.
 - Technical indicator and condition-based strategy execution.
 - Google authentication and user-specific access.
-- Persistent backtest history.
+- Persistent PostgreSQL-backed backtest history in production.
 - Performance reporting and analytics.
+- Deployed frontend and serverless backend.
 
 Further development is planned for advanced interactive charting, multiple backtesting timeframes, and additional analytical capabilities.
 
