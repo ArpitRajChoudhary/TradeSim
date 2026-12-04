@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://tradesim-zzr1.onrender.com/api/:path*"
+      "destination": "https://trade-sim-tnhj-rho.vercel.app/api/:path*"
     }
   ]
 }
