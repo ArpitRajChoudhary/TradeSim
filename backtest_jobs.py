@@ -3,7 +3,6 @@ import copy
 import json
 import uuid
 
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from threading import Lock
 
@@ -11,9 +10,6 @@ import auth
 from ai_backtest import run_ai_backtest
 
 
-executor = ThreadPoolExecutor(max_workers=2)
-
-JOBS_LOCK = Lock()
 INITIALIZATION_LOCK = Lock()
 DATABASE_INITIALIZED = False
 
@@ -56,18 +52,10 @@ def initialize_jobs_database():
                 ON backtest_jobs(user_id, created_at)
             """)
 
-            connection.execute("""
-                UPDATE backtest_jobs
-                SET
-                    status = 'failed',
-                    completed_at = ?,
-                    error = 'Backtest interrupted by backend restart.'
-                WHERE status IN ('queued', 'running')
-            """, (utc_now(),))
-
             connection.commit()
 
         DATABASE_INITIALIZED = True
+
 
 def serialize_job(job):
     return (
@@ -135,6 +123,7 @@ def save_job(job):
 
         connection.commit()
 
+
 def update_job(run_id, updates):
     allowed_fields = {
         "status",
@@ -179,11 +168,10 @@ def update_job(run_id, updates):
 
 
 def execute_job(run_id, config):
-    with JOBS_LOCK:
-        update_job(run_id, {
-            "status": "running",
-            "started_at": utc_now(),
-        })
+    update_job(run_id, {
+        "status": "running",
+        "started_at": utc_now(),
+    })
 
     try:
         execution = run_ai_backtest(
@@ -231,11 +219,10 @@ def start_backtest(config, user_id):
         "error": None,
     }
 
-    with JOBS_LOCK:
-        save_job(job)
+    save_job(job)
 
-    executor.submit(
-        execute_job,
+    # Execute synchronously within the API request.
+    execute_job(
         run_id,
         copy.deepcopy(config),
     )
@@ -279,6 +266,3 @@ def get_all_backtests(user_id):
         deserialize_job(row)
         for row in rows
     ]
-
-
-initialize_jobs_database()

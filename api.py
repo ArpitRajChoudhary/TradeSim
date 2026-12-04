@@ -47,18 +47,18 @@ app = FastAPI(
 )
 
 
-# Allow the React development server to communicate with this API.
+# Allow the frontend to communicate with the API.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://trade-sim-delta.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 class PositionSizeRequest(BaseModel):
 

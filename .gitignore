@@ -75,4 +75,5 @@ service-account*.json
 
 # Local environment / experiment outputs
 .envrc
-.python-version
+# Keep the deployment Python version in Git
+!.python-version
