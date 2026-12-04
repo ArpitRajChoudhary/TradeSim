@@ -804,8 +804,11 @@ def run_ai_backtest(config, generate_report=True):
             start_datetime - timedelta(days=warmup_days)
         ).strftime("%Y-%m-%d")
 
+        # Vercel's application directory is read-only.
+        # Use /tmp for downloaded historical datasets.
         dataset_path = (
-            DATASET_PATH.parent
+            Path("/tmp")
+            / "tradesim"
             / "generated"
             / (
                 f"{config['asset']}_{config['timeframe']}_"
